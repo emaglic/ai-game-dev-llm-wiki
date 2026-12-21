@@ -6,3 +6,7 @@
 # Keep the temporary workspace directory, but not its contents
 temp/*
 !temp/.gitkeep
+
+# Keep the desktop export directory, but not generated builds
+executables/*
+!executables/.gitkeep

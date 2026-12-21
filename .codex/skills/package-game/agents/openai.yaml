@@ -1,0 +1,4 @@
+interface:
+  display_name: "Package Game"
+  short_description: "Check prerequisites and export a desktop game"
+  default_prompt: "Use $package-game to check prerequisites and package my game as a desktop application."

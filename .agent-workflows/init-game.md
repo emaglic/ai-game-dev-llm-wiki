@@ -50,6 +50,8 @@ Before scaffolding anything, inspect the existing project state. Treat the proje
 - `game/index.html` exists.
 - The `wiki/` or `game/` directory contains meaningful existing files.
 
+Art-direction-only preparation is an exception: `wiki/art-direction.md`, its references, and related coordination records alone do not mean a gameplay scaffold exists. Preserve and incorporate those notes during initialization; never overwrite approved direction with starter defaults.
+
 If the project is already initialized, do not recreate or overwrite the scaffold. Instead:
 
 1. Briefly summarize what already exists.
@@ -67,6 +69,10 @@ When the project is uninitialized, ask for the minimum information needed to sta
 - Target input style, such as keyboard, mouse, touch, gamepad, or mixed. Assume gamepad support by default for most games unless the concept clearly does not fit it.
 - Visual direction, if known.
 - Any supplied assets the user wants considered.
+
+After understanding the gameplay concept, ask whether the user wants to establish visual art direction now or defer it while prototyping. Explain that it coordinates gameplay artwork, menus, and HUD. If accepted, follow [art-direction.md](art-direction.md), starting with one direction and iterating with feedback. The style may be established before gameplay exists. Approval and implementation are separate unless the user requests both.
+
+If deferred, continue initialization with suitable provisional visuals and note the deferral briefly in the project brief/tasks. Explain: "When ready, ask for `/art-direction` or say 'help me establish the game's visual style.' Use it again later to update the direction." Do not make art direction a prerequisite for prototyping or keep asking after deferral. If an approved guide exists, use it and ask about changes only when needed.
 
 Then scaffold the wiki and starter files using [default-scaffold.md](default-scaffold.md).
 
@@ -123,6 +129,8 @@ Do not dump transient debugging notes, command output, or temporary file paths i
 
 ## Menu, Loading, And Local Multiplayer Baseline
 
+Design starter menus around gamepad navigation first where applicable, with keyboard, mouse, and touch support. Use the shared menu baseline for tab grouping, styled toggles/sliders, viewport-contained menu shells, focus-driven section scrolling, and non-conflicting navigation/value-adjustment mappings. These are defaults that explicit developer choices may override.
+
 Apply the shared [console-style menus and icons](../.agents/project-guidelines.md#console-style-menus-and-icons), [asset loading and lifetime](../.agents/project-guidelines.md#asset-loading-and-lifetime), and [local multiplayer/controller ownership](../.agents/project-guidelines.md#local-multiplayer-and-controller-ownership) guidelines from the initial design. These cover viewport-contained menus, locally shipped icons, full controller navigation, stage-aware loading, multiple gamepads, Player 1 shared-menu control, independent player choices, and the usual lobby flow. Include only features that fit the chosen game; template maintenance does not run this initialization workflow or populate the wiki.
 
 ## Responsive Game Viewport
@@ -166,7 +174,7 @@ Document the control scheme in the wiki and expose it in the game's controls/set
 
 When gamepad-style controls make sense, include a virtual gamepad for touch devices by default. Enable it by default only on likely mobile/tablet touch devices, and disable it by default on desktop. Provide a settings menu toggle so the user can show or hide it.
 
-Start virtual controls from a physical controller layout: a left virtual analog stick when suitable and right circular action buttons in an SNES/Xbox-style diamond when useful. Adapt the layout and button count to the game and touch ergonomics; this is a strong recommendation, not a hard rule. Keep pause/settings reachable and important HUD, menus, and gameplay unobscured.
+Follow the shared [touch control ergonomics](../.agents/project-guidelines.md#touch-control-ergonomics) from the starter: movement at lower left, a second stick or frequent actions within lower-right thumb reach, and less frequent actions slightly above where comfortable. Adapt the familiar controller arrangement to the game, device, safe areas, and required simultaneous actions. Offer touch-specific alternatives when appropriate, agreeing on consequential gameplay differences rather than assuming them. Verify multi-touch behavior and realistic layouts, and state hardware verification limits.
 
 When gamepad controls do not fit the game, virtual gamepads may also be skipped in favor of appropriate direct touch or other input; ask only when the approach is unclear.
 

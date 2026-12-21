@@ -1,0 +1,4 @@
+interface:
+  display_name: "Art Direction"
+  short_description: "Establish or update a cohesive game visual style"
+  default_prompt: "Use $art-direction to establish or update my game's visual style."

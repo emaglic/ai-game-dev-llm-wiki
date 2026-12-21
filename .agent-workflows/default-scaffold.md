@@ -17,6 +17,8 @@ Create only the wiki files that are useful for the user's chosen game. For a nor
 
 Keep the initial wiki concise. Empty headings are less useful than short, honest notes about what is known and unknown.
 
+When art direction is being developed, maintain `wiki/art-direction.md` and approved images under `wiki/art-direction/` following [the art direction workflow](art-direction.md). Preserve direction established before initialization and link it from the game design or project brief. If deferred, note that in existing brief/tasks rather than creating an empty guide. Consult approved direction for starter artwork, menus, HUD, fonts, and icons; identify provisional implementation choices.
+
 ## Coordination Files
 
 Create `wiki/activity/` for per-session activity logs. Keep `.agents/locks/` available for coordination locks, including `.agents/locks/game-write.lock` when an agent is actively editing files under `game/`.
@@ -73,6 +75,8 @@ When a third-party browser library is selected, prefer downloading or vendoring 
 
 ## UI, Multiplayer, And Loading Defaults
 
+Start applicable menus with gamepad-first navigation plus keyboard, mouse, and touch support. Apply the shared menu baseline for tab grouping, styled toggles/sliders, focus-driven scrolling within sections, and clear focus/value-adjustment behavior. Keep the menu shell within the viewport and honor explicit developer overrides.
+
 Follow the shared [console-style menu and icon baseline](../.agents/project-guidelines.md#console-style-menus-and-icons): keep menus in the viewport using tabs/pages/submenus, make every applicable flow controller-navigable, and ship a suitable icon library and license locally. Choose icon-only, text-only, or combined controls by context, with accessible names for icon-only buttons.
 
 For local multiplayer, follow [controller ownership and lobby guidance](../.agents/project-guidelines.md#local-multiplayer-and-controller-ownership): support a gamepad per player, let Player 1 control shared menus and their own choices, and let everyone independently control their own choices. Usually provide a lobby for joining/leaving, selections, and readiness, unless another flow fits better. Handle controller assignment and disconnection recovery.
@@ -105,7 +109,7 @@ Document the chosen control scheme in the wiki and, when useful, in the game's c
 
 When gamepad-style controls make sense, include a virtual gamepad for touch devices. It should be enabled by default only on likely mobile/tablet touch devices, disabled by default on desktop, and controlled by a settings menu toggle.
 
-Strongly prefer a familiar physical controller layout as the virtual starting point: a left virtual analog stick when appropriate and circular right action buttons in an SNES/Xbox-style diamond when useful. Adapt button count, spacing, and placement to gameplay and touch ergonomics. Keep pause/settings reachable without obscuring important gameplay or HUD information.
+Apply the shared [touch control ergonomics](../.agents/project-guidelines.md#touch-control-ergonomics) in the initial layout. Keep movement near lower left, the second stick/frequent actions within lower-right thumb reach, and less frequent actions slightly above where useful. Adapt for safe areas, device size, and simultaneous inputs; offer appropriate touch-specific alternatives for awkward combinations. Keep pause/settings reachable and account for thumb occlusion. Verify multi-touch and cancellation behavior and record any hardware verification limits.
 
 ## Settings Menu Defaults
 

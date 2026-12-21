@@ -30,6 +30,8 @@ For game reviews, also apply the shared [console-style menu](../.agents/project-
 
 ## Report
 
+For game menus, check the shared console menu defaults against explicit developer overrides: gamepad-first navigation with other supported inputs, appropriate tabs/toggles/sliders, viewport-contained shells, automatic section scrolling as focus moves, clear input prompts, non-conflicting tab/value controls, and focus restoration. Verify that reaching offscreen options never requires selecting a scrollbar. Preserve documented intentional exceptions; these defaults do not apply to the shared editor.
+
 State the selected target and lead with prioritized findings. For each finding give the observed behavior or location, the affected task/user, why it matters, and a concrete improvement with relevant tradeoffs. Link source files/lines where useful and cite external comparisons when used.
 
 Separate demonstrated usability problems from optional polish or subjective preferences. Explain recommendations in the context of this product, avoiding generic redesign checklists, arbitrary findings quotas and unsolicited code refactors. Mention effective existing choices when useful to preserve them. If no meaningful problems are found, say so rather than inventing improvements.

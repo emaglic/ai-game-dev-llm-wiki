@@ -26,6 +26,24 @@ Before making game changes, inspect the relevant wiki pages. After making durabl
 
 Template maintenance, including shared editor work, does not initialize a game. For template-only work, do not read or populate the wiki, create game session activity logs, or invoke initialization. Keep reusable documentation beside the editor or in shared workflows.
 
+## Game Art Direction
+
+Follow [the art direction workflow](../.agent-workflows/art-direction.md) for `/art-direction` or requests to establish or revise a game's visual style. It covers visuals only, works before or during development, and develops one direction unless alternatives are requested. During initialization, offer it after learning the concept; allow deferral and explain how to start later.
+
+Codex provides the [repo-scoped art-direction skill](../.codex/skills/art-direction/SKILL.md), invoked as `$art-direction`, as a thin adapter to that shared workflow.
+
+For game visual work, consult `wiki/art-direction.md` and approved references when present. Carry that direction into new sprites, textures, environments, effects, menus, HUD, typography, and icons, including relevant constraints in generation briefs. Preserve readability, accessible states, and supported inputs. The game's style does not impose a style on the shared editor.
+
+Distinguish draft exploration, user-approved direction, and implemented visuals. Approval alone does not request a game-wide overhaul; implement when requested, respecting authorization already given. Keep implementation status current. If direction is deferred, use provisional visuals without treating them as final or repeatedly interrupting prototyping. Do not silently replace an approved style for a new feature.
+
+Aim for a complete visual identity: relevant title treatment, recurring motifs, screen composition, secondary screens, and meaningful event feedback should share the direction. Allow deliberate variation between areas or modes while preserving defining rules. Cohesion and intentional detail matter more than complexity; minimalist styles are equally valid. Within the requested implementation scope, identify remaining provisional elements and record deferred work rather than claiming a complete visual pass.
+
+## Optional Desktop Packaging
+
+Follow [the packaging workflow](../.agent-workflows/package-game.md) for `/package-game` or requests for Electron desktop exports. Codex provides the [package-game skill](../.codex/skills/package-game/SKILL.md) as `$package-game`. Keep browser development under `game/` independent of Node/npm and packaging; do not initialize packaging by default.
+
+Check current tool/version and target-platform prerequisites before dependent setup or builds. Explain missing requirements with official installation links rather than silently installing system software. Keep wrapper/configuration in `desktop/` and generated exports in `executables/<os>/<architecture>/app/` or `installers/`, retaining only the export placeholder in Git. Generate repeatable commands and a Windows convenience launcher when setting up an actual game's packaging. Preserve runtime sources, existing exports for other targets, and browser compatibility. Report cross-platform limitations and distinguish built, tested, signed, and published artifacts.
+
 ## Shared 2D Editor Contract
 
 During initialization, determine whether the game is 2D, 3D, or undecided. For 2D games for which the shared level editor is appropriate, read [the editor contract](../editor/2D/FORMAT.md) and [usage guide](../editor/2D/README.md). Build around its versioned manifest, global settings, element catalog, and level documents. Resolve paths relative to the manifest, allowing the game and editor to live in different directories.
@@ -71,6 +89,18 @@ Playable games should include an in-game settings menu by default. The settings 
 ## Console-Style Menus And Icons
 
 Design game UI to feel like a console game. Keep menus within the available viewport; prefer tabs, pages, categories, and submenus over long scrolling lists. Preserve readability and access on small screens and with larger text rather than shrinking controls to force a fit. Where scrolling is necessary, keep it contained and navigable with the supported inputs.
+
+These are starting defaults that explicit developer decisions can override. Design every game menu around gamepad navigation first when gamepad support applies, while also supporting keyboard, mouse, and touch. Retain the documented exceptions for games poorly suited to gamepads. Use established console interaction patterns with clear hierarchy and input prompts appropriate to the active input method.
+
+Group related options into tabs where useful, with pages/categories/submenus for additional depth. Aim for one viewport-contained menu shell with headings, tabs, and back navigation available while only necessary content sections scroll. Avoid a single long page of menu options. Adapt organization at smaller sizes and larger text sizes rather than clipping content or shrinking controls excessively.
+
+Directional navigation moves focus between options and automatically scrolls the relevant content section enough to keep the focused control and its label visible. Never require focusing or manipulating a scrollbar to reach menu options. Support mouse-wheel and touch scrolling too. Keep focus and scrolling coordinated when switching input methods, and avoid page scrolling or unrelated panel jumps.
+
+Prefer stylized toggle switches for booleans and stylized range sliders for bounded numeric settings, matching the approved art direction when available. Use discrete selectors for named choices or precise steps when more appropriate. Keep labels, values/units, and on/off states clear, with accessible semantics and distinct focus, selected, and disabled states. Make the controls usable with every supported input, not merely visually styled.
+
+Use predictable navigation: for a vertical settings list, up/down moves between rows and left/right adjusts a focused slider or selector; confirm toggles a focused boolean. Give tab switching a separate, clearly indicated mapping, such as shoulder buttons, without conflicting with value adjustment. Adapt mappings to the menu layout, provide keyboard/pointer/touch equivalents, and keep confirm/back consistent. Restore sensible focus on return from tabs, submenus, and dialogs, and prevent input from leaking through an open dialog to underlying menus or gameplay.
+
+Verify representative complete menu flows, including offscreen options scrolling into view, tab changes, toggles, sliders, back navigation, focus restoration, and switching supported input methods. Check small viewports and larger text without requiring scrollbar selection. State any controller or touch hardware verification limits.
 
 For games that support gamepads, make the entire experience usable with only a controller: main menus, settings, dialogs, pause screens, lobbies, gameplay, and results/retry flows. Provide visible focus, predictable navigation, consistent confirm/back actions, and a way to reach every applicable control without mouse hover, pointer clicks, or keyboard input. Restore sensible focus when opening/closing menus or switching tabs. Verify complete controller-only flows, not just movement during gameplay.
 
@@ -127,7 +157,19 @@ Document the control scheme in the wiki and expose it in the game's controls/set
 
 When gamepad-style controls make sense, include a virtual gamepad for touch devices by default. It should be enabled by default only on likely mobile/tablet touch devices, and disabled by default on desktop. Provide a settings menu toggle so the user can show or hide it.
 
-Use a physical gamepad layout as the strong starting recommendation for virtual controls: movement in the left thumb area, preferably a virtual analog stick when it fits, and circular action buttons in the right thumb area, arranged in an SNES/Xbox-style diamond when the action count warrants it. Use a D-pad or fewer buttons when better suited to the game; do not add unused controls just to reproduce a controller. Adapt spacing, size, and placement for comfortable touch use and simultaneous movement/actions. Keep pause/settings reachable and avoid covering important HUD, menus, or gameplay information. This is a starting point for developer refinement, not a rigid layout rule.
+Follow the [touch control ergonomics](#touch-control-ergonomics) guidance from the first implementation so the default layout is usable without repeated developer corrections.
+
+### Touch Control Ergonomics
+
+Design for a player holding the device near its lower left and lower right edges. Strongly prefer an Xbox-style gamepad arrangement adapted to thumb reach: movement near the lower-left edge, a second virtual stick near the lower-right edge when needed, and frequent actions such as jump or attack within comfortable lower-right thumb reach. Less frequent actions such as weapon switching can sit slightly above or around the primary controls. Respect safe-area insets, system gesture zones, and comfortable edge margins rather than placing targets against the physical edge.
+
+Use a D-pad, fewer buttons, or a different arrangement when the game benefits. A familiar diamond of action buttons is useful when the action count warrants it; touch controls need not reproduce a fixed controller button count or exact placement. Adapt target sizes, separation, stick travel, and placement to the device size and orientation. Keep pause/settings reachable and important gameplay/HUD information visible, accounting for the player's thumbs as well as the controls themselves.
+
+Plan required simultaneous actions explicitly. Physical shoulder buttons/triggers can be operated while a thumb stays on a stick; a screen has no direct ergonomic equivalent. Do not assume a player can comfortably aim with the right stick and press a separate right-side action button at the same time. Recognize this limitation and choose practical compromises case by case rather than requiring awkward reaches or extra fingers by default.
+
+Consider and offer touch-specific alternatives when they solve a concrete interaction problem: automatic acceleration, a tap-to-toggle accelerator instead of hold-to-accelerate, automatic firing, or contextual actions, for example. Explain effects on control, challenge, and player intent. These are options, not universal defaults; agree on consequential gameplay changes with the developer unless already authorized. Preserve other input schemes unless changes are requested. Make toggle/automatic states clear and provide an easy way to stop or override them; define sensible pause, restart, and input-loss behavior. Document chosen touch-specific behavior in the initialized game's control notes and explain it in the game's controls/settings UI where useful.
+
+Verify representative simultaneous inputs, such as moving while jumping or steering while accelerating, with independent touch/pointer tracking. Handle release and cancellation without stuck actions and prevent browser scrolling/zoom gestures from interfering on the gameplay control surface while preserving ordinary menu interaction. Check reach, spacing, thumb occlusion, and orientation/resize behavior at realistic supported phone/tablet dimensions. Use actual touch hardware when available; state when verification was limited to emulation or desktop inspection, which cannot establish physical comfort.
 
 If the game is a poor fit for physical gamepad support, virtual gamepad controls may also be skipped in favor of suitable direct touch or other input. Ask the human developer only when the appropriate approach is unclear.
 

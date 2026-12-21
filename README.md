@@ -8,6 +8,8 @@ The goal is to give coding agents durable project context through a local wiki w
 
 - `assets/`: source assets supplied by the human developer. Agents should read from this folder but should not modify or link to these files directly from the game.
 - `game/`: the runnable browser game. Agents write HTML, CSS, JavaScript, copied runtime assets, and game data here.
+- `executables/`: optional desktop exports grouped by OS and architecture. Generated builds are ignored by Git; the placeholder keeps the directory in the template.
+- `desktop/`: created only when desktop packaging is requested, for the wrapper, dependencies, configuration, and repeat-build instructions.
 - `editor/`: reusable development tools. The [2D level editor](editor/2D/README.md) includes a verification fixture and a local save server; a future 3D editor can live alongside it.
 - `wiki/`: durable project memory for game design, architecture, decisions, plans, asset notes, and level/data formats.
 - `wiki/activity/`: per-session agent activity logs for non-blocking coordination.
@@ -45,6 +47,22 @@ On first use, the skill should ask about the game concept, target style, control
 
 If `/init-game` is run again after the project has already been initialized, the skill should not overwrite the existing wiki or game scaffold. It should summarize what exists and ask what you want to change.
 
+## Establishing And Updating Art Direction
+
+After learning your gameplay concept during initialization, the agent offers to establish art direction now or defer it while you prototype. Deferral does not block initialization. Any direction established before initialization is preserved.
+
+Ask for `/art-direction` or say "help me establish the game's visual style" to follow the [art direction workflow](.agent-workflows/art-direction.md). In Codex, invoke `$art-direction` using the included [repo-scoped skill](.codex/skills/art-direction/SKILL.md). Other providers can follow the same shared workflow without installing a native command or skill. Use it before gameplay exists or at any point during development. It covers visuals only, leaving music and sound effects for separate work.
+
+Describe the mood, references, and existing assets you want to retain. The agent develops one direction initially; request alternatives if you want them. When you are ready and image generation is available, it creates sample images showing gameplay, assets, menus, and HUD in a cohesive style. Give feedback and iterate until you agree. If image generation is unavailable, the agent explains the limitation and can still create a visual brief and reusable prompts.
+
+The approved direction lives in `wiki/art-direction.md`, with visual references under `wiki/art-direction/`. It provides practical rules for palette, shapes, textures, lighting, typography, icons, UI, and relevant production specifications. Future visual work consults it automatically. Concept boards are references; runtime assets still need preparation and verification.
+
+The process also considers title/logo treatment, recurring motifs, complete screen composition, relevant secondary screens, and feedback for moments such as selection, damage, rewards, and transitions. Different areas or modes can vary while sharing a recognizable identity. Cohesion and intentional detail matter more than complexity, so simple visual styles are equally supported. When applying a direction, the agent identifies remaining provisional elements within the requested scope and records deferred work.
+
+Approval and implementation are separate. Say "apply the approved art direction to the game" when ready, or request approval and implementation together. Simple prototype graphics can remain until then. The agent checks the affected assets and interfaces, preserves gameplay and authored content, and tracks what has actually been updated.
+
+To change direction mid-development, use `/art-direction` again or explain what should change. The agent starts from the current guide, explores changes, and records the replacement after your approval. Request a complete overhaul or gradual transition when asking for implementation; approving a revised guide alone does not restyle the existing game.
+
 ## Migrating An Existing Game
 
 Use `/migrate-game` or `$migrate-game` after copying an existing project's `game/` and `wiki/` into a newer template clone, or updating the template in your existing game repository. The [shared workflow](.agent-workflows/migrate-game.md) and [Codex skill](.codex/skills/migrate-game/SKILL.md) ask how you prepared the project and offer instructions if needed; include those details in your request to skip redundant questions.
@@ -79,6 +97,24 @@ Because browser modules usually need to be served over HTTP, run the game with a
 
 NodeJS may become useful later for bundling, TypeScript, asset pipelines, or packaging the game as a desktop executable with Electron.
 
+## Optional Desktop Applications
+
+Use `/package-game`, Codex's `$package-game` [skill](.codex/skills/package-game/SKILL.md), or ask to package your game as an Electron application. The [shared workflow](.agent-workflows/package-game.md) first checks your game, installed Node.js/npm versions, and the tools needed for your requested OS/architecture. Missing prerequisites are explained with official installation links and recheck instructions; system software is not installed automatically. Normal browser development still needs none of these packaging dependencies.
+
+The default is a runnable application for the current OS/architecture. You can request installers or additional targets, but some formats require another operating system or additional tools. Signing/notarization and publishing are separate release steps. Players receive Electron's bundled runtime and do not need Node.js installed.
+
+When packaging is set up for your game, the agent creates or adapts `desktop/` and documents repeatable commands you can run from the repository root:
+
+```text
+npm --prefix desktop ci
+npm --prefix desktop run desktop:package
+npm --prefix desktop run desktop:make
+```
+
+The first command installs locked dependencies for first use or after dependency changes. The other commands build the latest saved game as an application or configured installer/distribution formats. Windows users also receive `package-game.bat` as a convenience launcher. These commands and launcher are generated during packaging setup; they are not installed in the unused template.
+
+Exports go to `executables/<os>/<architecture>/app/` and, when requested, `installers/`. OS folders are `windows`, `macos`, and `linux`; architectures distinguish builds such as `x64` and `arm64`. Keep the full application bundle together, including its support files. Packaging includes runtime game content rather than the wiki, editor, or source asset inbox. The agent reports exact output paths and what was tested.
+
 ## Game File Organization
 
 Game files should be organized into directories under `game/` rather than scattered as loose files. The exact structure can fit the game, but common directories include:
@@ -103,6 +139,8 @@ Use 16:9 as the default target aspect ratio when a fixed gameplay aspect is usef
 
 Menus should feel like console-game menus: fit within the viewport and use tabs, pages, or submenus instead of long scrolling lists where practical, while preserving readability on small screens and with larger text.
 
+By default, applicable game menus are designed for gamepad navigation first, with keyboard, mouse, and touch support too. Related options use tabs where useful; boolean settings prefer styled toggles and bounded numeric settings prefer styled sliders, with discrete selectors where appropriate. Moving focus to an offscreen option automatically scrolls its content section into view without selecting a scrollbar. Menu headings and navigation remain available where practical, with clear focus, input prompts, consistent confirm/back behavior, and separate mappings for tab switching and value adjustment. These are starting guidelines you can override for your game; see the [shared menu baseline](.agents/project-guidelines.md#console-style-menus-and-icons).
+
 ## Iframe Compatibility
 
 Games should be iframe-friendly when practical, so they can later be embedded on a personal site, itch.io, or another host.
@@ -121,7 +159,9 @@ When gamepads fit the game, the complete experience should work using only a con
 
 When gamepad-style controls make sense, agents should also include a virtual gamepad for touch devices. It should be enabled by default only on likely mobile/tablet devices, disabled by default on desktop, and adjustable from the game's settings menu.
 
-Virtual controls should start from a familiar physical gamepad layout where useful: a virtual analog stick on the left and circular action buttons on the right, arranged in an SNES/Xbox-style diamond when appropriate. This is a strong suggestion, adapted to the game and comfortable touch use. Keep pause/settings reachable and important gameplay/HUD information visible.
+Virtual controls should be comfortable while holding the device: movement near the lower-left edge, a second stick or frequent actions within lower-right thumb reach, and less frequent actions slightly above where useful. An Xbox-style layout is the starting point, adapted to the game, device size, safe areas, and thumb reach rather than copied rigidly. Agents should check simultaneous touches, spacing, thumb occlusion, and release/cancellation behavior from the first implementation.
+
+Touch screens cannot fully reproduce physical shoulder controls while both thumbs operate sticks. Agents can offer solutions suited to the game, such as automatic acceleration or a toggle instead of holding an accelerator. These adaptations are considered case by case, with consequential gameplay changes agreed with you and active states clearly shown. See the [touch control guidance](.agents/project-guidelines.md#touch-control-ergonomics). Agents should state when physical touch-device testing was unavailable.
 
 ## Local Multiplayer
 
@@ -180,6 +220,7 @@ During game development, the wiki should stay concise and durable. Good wiki mat
 - Core mechanics and controls.
 - Architecture and file responsibilities.
 - Asset usage notes.
+- Approved art direction and visual references, with implementation status.
 - Level or data formats.
 - Durable decisions and rationale.
 - Current tasks and open questions.
