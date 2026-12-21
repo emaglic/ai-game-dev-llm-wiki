@@ -50,7 +50,7 @@ Before scaffolding anything, inspect the existing project state. Treat the proje
 - `game/index.html` exists.
 - The `wiki/` or `game/` directory contains meaningful existing files.
 
-Art-direction-only preparation is an exception: `wiki/art-direction.md`, its references, and related coordination records alone do not mean a gameplay scaffold exists. Preserve and incorporate those notes during initialization; never overwrite approved direction with starter defaults.
+Direction-only preparation is an exception: `wiki/art-direction.md`, `wiki/sound-direction.md`, their references, and related coordination records alone do not mean a gameplay scaffold exists. Preserve and incorporate those notes during initialization; never overwrite approved directions with starter defaults.
 
 If the project is already initialized, do not recreate or overwrite the scaffold. Instead:
 
@@ -73,6 +73,8 @@ When the project is uninitialized, ask for the minimum information needed to sta
 After understanding the gameplay concept, ask whether the user wants to establish visual art direction now or defer it while prototyping. Explain that it coordinates gameplay artwork, menus, and HUD. If accepted, follow [art-direction.md](art-direction.md), starting with one direction and iterating with feedback. The style may be established before gameplay exists. Approval and implementation are separate unless the user requests both.
 
 If deferred, continue initialization with suitable provisional visuals and note the deferral briefly in the project brief/tasks. Explain: "When ready, ask for `/art-direction` or say 'help me establish the game's visual style.' Use it again later to update the direction." Do not make art direction a prerequisite for prototyping or keep asking after deferral. If an approved guide exists, use it and ask about changes only when needed.
+
+Before scaffolding, also offer [sound direction](sound-direction.md) for effects, music, or both, alongside the art direction offer where useful. Users can defer either independently to prototype first. If deferred, briefly note it in existing brief/tasks and explain: "When ready, ask for `/sound-direction` or say 'help me establish the game's sound effects and music.' You can refine individual sounds or change the direction later." Do not repeatedly prompt after deferral. If accepted, establish mood/style and discuss batch population versus individual review when implementation is requested. Preserve existing approved audio notes; ongoing music should be loopable by default.
 
 Then scaffold the wiki and starter files using [default-scaffold.md](default-scaffold.md).
 
@@ -104,15 +106,17 @@ Use the shared editor's existing tools before adding new ones. Agents may upgrad
 
 Use plain browser-native ES modules by default. Do not require NodeJS, Vite, npm, or a bundler for the initial project. If modular JavaScript is used, load it from HTML with `type="module"` and note that the game should be served from a static local server rather than opened with `file://`.
 
-Use third-party libraries when they materially help the game:
+Explicitly evaluate suitable established libraries/frameworks before choosing to implement low-level systems from scratch. Follow [runtime libraries and reuse](../.agents/project-guidelines.md#runtime-libraries-and-reuse), explaining the fit and tradeoffs briefly. Favor maintained solutions when they simplify the game, without forcing dependencies for simple cases. Potential candidates include:
 
-- Prefer Three.js for 3D browser games.
-- Prefer PixiJS or a similar rendering library for substantial 2D canvas games.
-- Prefer a proven physics library when gameplay needs nontrivial physics.
+- Three.js or a suitable established engine for 3D browser games.
+- PixiJS or a suitable game framework for substantial 2D games; rendering libraries do not necessarily supply collision/physics.
+- A proven collision/physics system appropriate to the required movement and shapes.
 
-When a third-party browser library is used, prefer downloading or vendoring a browser-compatible copy into `game/vendor/` or `game/lib/` so the game ships with its dependencies. Avoid relying on CDN-hosted scripts for the committed game unless the user explicitly chooses that tradeoff. Record the library name, version, source URL, and license/provenance notes in the wiki.
+Verify current maintenance/support and deprecation status using official sources before selection. Obtain exact versions from verified official npm packages, upstream releases, or maintainer repositories. Ship runtime dependencies locally, including transitive resources; do not use CDN runtime links unless explicitly requested. Record versions, sources, licenses, rationale, and repeatable setup instructions in the wiki. Verify a small playable collision/layering example and saved editor changes before expanding content, regardless of library choice.
 
 If the chosen library requires package tooling, explain the tradeoff before adding that dependency. Prefer checked-in browser-compatible library files for the initial scaffold when licensing permits.
+
+Apply the shared commercial-license selection requirements from the start: prefer free, open-source, permissively licensed dependencies compatible with commercial and closed-source game distribution. Check actual version-specific and bundled/transitive licenses, retain required notices, and record obligations. Resolve incompatible, unclear, paid, or consequential licensing terms with the developer before adoption rather than leaving surprises for release.
 
 ## Wiki Maintenance
 

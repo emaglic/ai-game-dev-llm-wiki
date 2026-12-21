@@ -63,6 +63,16 @@ Approval and implementation are separate. Say "apply the approved art direction 
 
 To change direction mid-development, use `/art-direction` again or explain what should change. The agent starts from the current guide, explores changes, and records the replacement after your approval. Request a complete overhaul or gradual transition when asking for implementation; approving a revised guide alone does not restyle the existing game.
 
+## Establishing And Updating Sound Direction
+
+Use `/sound-direction` or ask to establish the game's sound effects and music to follow the [sound direction workflow](.agent-workflows/sound-direction.md). During initialization, the agent offers this optionally alongside art direction. You can defer it while prototyping and return at any time, or establish effects and music separately.
+
+Work with the agent on mood, sound texture, instrumentation, and representative samples when audio tools are available. The approved guide lives in `wiki/sound-direction.md`, including a cue inventory mapping sounds/music to events and screens. Ongoing music is designed and verified to loop seamlessly by default; one-shot stingers or endings remain possible.
+
+Once ready, ask the agent to populate the game with effects and music. That authorizes creation and integration within the agreed scope without directing every asset individually. Alternatively, request one sound or track at a time, or a reviewable batch, to audition, approve, reject, or regenerate before integration. You can later refine individual cues without replacing the overall direction. Direction approval alone does not start a game-wide audio implementation.
+
+Capabilities depend on available audio tools; the agent explains limitations and can provide briefs/prompts or help use suitable licensed audio when generation is unavailable. Commercial-use rights and attribution requirements are checked before adoption. Runtime audio is stored locally with separate music/effects settings, appropriate browser activation/loading behavior, and gameplay verification.
+
 ## Migrating An Existing Game
 
 Use `/migrate-game` or `$migrate-game` after copying an existing project's `game/` and `wiki/` into a newer template clone, or updating the template in your existing game repository. The [shared workflow](.agent-workflows/migrate-game.md) and [Codex skill](.codex/skills/migrate-game/SKILL.md) ask how you prepared the project and offer instructions if needed; include those details in your request to skip redundant questions.
@@ -127,7 +137,13 @@ Game files should be organized into directories under `game/` rather than scatte
 
 Root-level files such as `index.html`, `manifest.webmanifest`, and `sw.js` are fine when needed.
 
-When a third-party library like Three.js, PixiJS, or a physics engine is used, agents should prefer downloading or vendoring a browser-compatible copy into `game/vendor/` or `game/lib/` so the game ships with its dependencies. CDN links should only be used when you explicitly choose that tradeoff.
+Agents explicitly evaluate established libraries/frameworks against custom infrastructure and favor them when they simplify implementation and provide predictable behavior. Simple games can still use custom code. Browser-first development does not mean avoiding libraries or automatically requiring Node/npm.
+
+Selected libraries should be well-established, actively maintained, supported, and non-deprecated, with current status checked against official sources. Agents obtain exact versions from verified official npm packages, upstream releases, or maintainer repositories, and ship runtime dependencies locally under `game/vendor/`, `game/lib/`, or local build output. Necessary supporting resources and licenses are included; CDN runtime dependencies require your explicit choice. Versions, sources, selection rationale, and repeatable setup are documented for the game. Any required build tooling is explained before introduction.
+
+Library use still requires integration checks: agents should verify foundational collision, authored layer ordering, live entity placement, and saved editor changes in a small playable example before expanding content. See [runtime libraries and reuse](.agents/project-guidelines.md#runtime-libraries-and-reuse).
+
+Agents should prefer free, open-source libraries with permissive licenses compatible with selling a game, including keeping your own game code closed source, without mandatory royalties or paid commercial licenses. License checks include the chosen versions, transitive dependencies, and bundled assets/fonts. Required credits, notices, and other obligations are documented and included where needed. Unclear or conflicting terms must be raised before adoption, with suitable alternatives; open source does not mean obligation-free, and copyleft does not inherently prohibit selling software.
 
 ## Responsive Game Viewport
 

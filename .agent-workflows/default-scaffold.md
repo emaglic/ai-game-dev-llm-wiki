@@ -19,6 +19,8 @@ Keep the initial wiki concise. Empty headings are less useful than short, honest
 
 When art direction is being developed, maintain `wiki/art-direction.md` and approved images under `wiki/art-direction/` following [the art direction workflow](art-direction.md). Preserve direction established before initialization and link it from the game design or project brief. If deferred, note that in existing brief/tasks rather than creating an empty guide. Consult approved direction for starter artwork, menus, HUD, fonts, and icons; identify provisional implementation choices.
 
+When sound direction is being developed, maintain `wiki/sound-direction.md` with approved principles, cue mappings, and implementation status, following [sound-direction.md](sound-direction.md). Preserve notes established before gameplay and link them from relevant design/overview notes. Do not create empty audio guides or generate audio for a deferred workflow. Integrated audio belongs in `game/assets/audio/` or the game's existing layout.
+
 ## Coordination Files
 
 Create `wiki/activity/` for per-session activity logs. Keep `.agents/locks/` available for coordination locks, including `.agents/locks/game-write.lock` when an agent is actively editing files under `game/`.
@@ -71,9 +73,11 @@ For a 2D game, additionally create `game/game.project.json`, `game/data/settings
 
 Use manifest/settings/catalog version 1 and level version 2. Store tile positions and dimensions in whole pixels, with independent `tileSize` defaults and snapping grid spacing. Runtime loaders must interpret those pixels directly and use developer-editable level dimensions for room boundaries.
 
-When a third-party browser library is selected, prefer downloading or vendoring a browser-compatible copy into `game/vendor/` or `game/lib/` instead of linking to a CDN. Record the library name, version, source URL, and license/provenance notes in `wiki/assets.md` or `wiki/architecture.md`.
+Follow [runtime libraries and reuse](../.agents/project-guidelines.md#runtime-libraries-and-reuse): evaluate maintained libraries/frameworks against custom infrastructure, obtain verified exact versions from official sources, and ship dependencies locally rather than relying on CDNs. Include transitive runtime resources and licenses. Record selection rationale, versions, provenance, and repeatable setup in `wiki/assets.md` or `wiki/architecture.md`. Validate foundational collision and rendering behavior before expanding the starter into extensive content. Browser-native modules do not prohibit libraries or mandate Node/npm.
 
 ## UI, Multiplayer, And Loading Defaults
+
+For selected dependencies and bundled resources, apply the shared preference for free, open-source, permissive licenses compatible with commercial game distribution. Verify relevant transitive licenses, preserve required notices in runtime files, and record obligations before adoption; do not defer license compatibility until packaging or release.
 
 Start applicable menus with gamepad-first navigation plus keyboard, mouse, and touch support. Apply the shared menu baseline for tab grouping, styled toggles/sliders, focus-driven scrolling within sections, and clear focus/value-adjustment behavior. Keep the menu shell within the viewport and honor explicit developer overrides.
 
