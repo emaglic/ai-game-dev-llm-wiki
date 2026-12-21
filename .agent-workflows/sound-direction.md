@@ -4,6 +4,8 @@ Use this provider-neutral workflow for `/sound-direction` or requests to establi
 
 ## Establish intent and capabilities
 
+Apply [asset effort and gameplay confidence](../.agents/project-guidelines.md#asset-effort-and-gameplay-confidence) to audio production. Use existing or minimal audio for experiments likely to change cue requirements, but include representative sound when needed to evaluate timing or feel. Stable, reusable effects/music may be produced early even while gameplay values are being tuned. Mix temporary and finished cues where efficient, respecting the requested batch/individual-review mode and tracking deferred production work.
+
 Read existing game design, architecture, asset, and sound direction notes when available. Understand the core actions, screens, important feedback, desired mood, sonic texture, instrumentation, intensity, and things to avoid. Consider the visual direction without assuming it dictates the music genre. Preserve human source assets. Ask focused questions about material unknowns, not a mandatory long questionnaire.
 
 Check what audio generation, editing, and playback tools are actually available, distinguishing sound-effect capabilities from music capabilities. Explain missing capabilities and offer briefs/prompts, supplied audio, compatible licensed sources, or appropriate procedural effects as alternatives. Do not claim to generate or listen to audio without the required tools. Do not install services, incur unapproved costs, or require a particular provider. Describe any practical generation limits before committing to a batch.

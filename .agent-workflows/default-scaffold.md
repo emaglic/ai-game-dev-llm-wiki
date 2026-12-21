@@ -77,6 +77,8 @@ Follow [runtime libraries and reuse](../.agents/project-guidelines.md#runtime-li
 
 ## UI, Multiplayer, And Loading Defaults
 
+Include a dedicated title screen on fresh launch, with Start/Play and Options/Settings as separate entries. Settings opens its own view and returns to its invoking context; Start proceeds through required lobby/selection or into gameplay. Reuse settings components without merging title navigation into a settings form. Verify launch, settings/back, and start flows under the shared menu baseline unless the developer requests another flow.
+
 For selected dependencies and bundled resources, apply the shared preference for free, open-source, permissive licenses compatible with commercial game distribution. Verify relevant transitive licenses, preserve required notices in runtime files, and record obligations before adoption; do not defer license compatibility until packaging or release.
 
 Start applicable menus with gamepad-first navigation plus keyboard, mouse, and touch support. Apply the shared menu baseline for tab grouping, styled toggles/sliders, focus-driven scrolling within sections, and clear focus/value-adjustment behavior. Keep the menu shell within the viewport and honor explicit developer overrides.

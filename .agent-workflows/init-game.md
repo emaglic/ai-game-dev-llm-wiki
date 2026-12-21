@@ -133,6 +133,8 @@ Do not dump transient debugging notes, command output, or temporary file paths i
 
 ## Menu, Loading, And Local Multiplayer Baseline
 
+Scaffold a dedicated title screen as the default fresh-launch destination, with Start/Play and Options/Settings. Keep settings in a separate view and route Start through any required lobby/selection before gameplay. Follow the shared menu baseline for return/focus behavior and settings persistence; honor explicit developer overrides rather than launching into pause/settings by accident.
+
 Design starter menus around gamepad navigation first where applicable, with keyboard, mouse, and touch support. Use the shared menu baseline for tab grouping, styled toggles/sliders, viewport-contained menu shells, focus-driven section scrolling, and non-conflicting navigation/value-adjustment mappings. These are defaults that explicit developer choices may override.
 
 Apply the shared [console-style menus and icons](../.agents/project-guidelines.md#console-style-menus-and-icons), [asset loading and lifetime](../.agents/project-guidelines.md#asset-loading-and-lifetime), and [local multiplayer/controller ownership](../.agents/project-guidelines.md#local-multiplayer-and-controller-ownership) guidelines from the initial design. These cover viewport-contained menus, locally shipped icons, full controller navigation, stage-aware loading, multiple gamepads, Player 1 shared-menu control, independent player choices, and the usual lobby flow. Include only features that fit the chosen game; template maintenance does not run this initialization workflow or populate the wiki.

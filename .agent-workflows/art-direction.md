@@ -4,11 +4,17 @@ Use this provider-neutral workflow for `/art-direction` or requests to establish
 
 Art direction can start before gameplay exists, during prototyping, or later. Do not invoke initialization or replace an existing scaffold merely to establish a style. Follow shared wiki coordination and game write-lock rules during actual game work. Template maintenance does not execute this workflow or populate the wiki.
 
+This workflow applies to 2D, 3D, and hybrid games. Determine which asset types and rendering approaches the game actually uses, including 2D interfaces in a 3D world or sprites mixed with models. Apply only relevant production requirements; do not impose sprite sheets on model-based assets or a modeling pipeline on a purely 2D game.
+
 ## Explore the intent
+
+Apply [asset effort and gameplay confidence](../.agents/project-guidelines.md#asset-effort-and-gameplay-confidence) when producing feature artwork. Judge expected asset rework rather than the amount of gameplay tuning: finished sprites can be appropriate while movement values are still changing. Use provisional assets for uncertain requirements, retaining enough animation/visual feedback to test the idea, and track deferred polish. Establishing an approved direction does not require producing every asset immediately.
 
 Read the game's relevant design, asset, architecture, and existing art direction notes when available. Inspect representative current visuals and user-supplied references. Preserve human source assets in root `assets/`.
 
 Start with the user's description. Ask focused questions about consequential unknowns: mood, audience, perspective, 2D/3D treatment, references, priorities, things to avoid, and existing visuals to retain. Account for screen sizes, renderer capabilities, performance, asset budget, and gameplay readability. Do not require a long questionnaire.
+
+Distinguish concept-image generation, texture creation, model creation/editing, rigging, animation, and export capabilities. Check available tools before promising deliverables. Establishing a 3D direction does not require model-generation tools; when production capabilities are missing, explain limitations and offer actionable model briefs, suitable procedural geometry, supplied assets, or appropriately licensed models. Use specialized modeling tools when available and appropriate without assuming a particular provider or automatically installing tools, commissioning work, or incurring costs.
 
 Develop one direction initially; explore alternatives when requested. Simple prototype graphics remain valid when the user defers production art. Deferral does not approve a permanent style.
 
@@ -19,6 +25,8 @@ Prioritize cohesion and intentional detail over complexity. A minimalist directi
 When the user is ready, use available image-generation tools to create a coherent sample board or small image set. Show a representative gameplay scene, asset studies, a menu, and a HUD sharing the same direction. Adapt examples to the concept rather than inventing mandatory screens or characters. Demonstrate palette, shapes, materials, typography treatment, and hierarchy where useful.
 
 These are concepts, not screenshots of implemented gameplay or production-ready sprite sheets. Reflect the intended camera and plausible runtime detail. Show interfaces at realistic reading sizes; generated lettering does not select an actual font or prove readability. Explain which parts require separate assets, code, fonts, animation, or renderer effects.
+
+For 3D assets, concept renders or multi-view studies may communicate silhouette, proportions, materials, and detail from relevant viewpoints. They are not usable meshes and do not establish topology, UVs, rigging, or animation readiness. When feasible, evaluate a representative actual model/material in the target renderer before scaling production. For hybrid games, show how sprites, models, lighting, camera treatment, and UI form a cohesive whole without requiring identical rendering techniques.
 
 Explore complete screen compositions as well as assets: focal points, hierarchy, framing, background treatment, and breathing room. Include title/logo treatment and recurring visual motifs when relevant. Show one representative secondary screen, such as selection, inventory, shop, or progression, if the game calls for one; do not add features merely to fill the board. Illustrate meaningful feedback such as selection, damage, rewards, victory, or transitions. Describe intended motion or use key frames when still images cannot communicate it; they do not verify animation quality.
 
@@ -41,7 +49,9 @@ Maintain `wiki/art-direction.md` as the game's canonical guide. Label proposals 
 - Menus and HUD: typography and actual fonts when known, panels, buttons, icons, spacing, borders, focus/selected/disabled states, and their relationship to gameplay artwork.
 - Event feedback: relevant selection, damage, reward, victory, and transition treatments, including timing/motion principles and reduced-motion alternatives where applicable.
 - Controlled variation: what stays consistent and what may vary across areas, modes, or asset families while preserving the game's identity. Do not require identical colors or compositions everywhere.
-- Relevant production specifications: dimensions, pixel density, sprite-sheet layout, transparency, pivots, tiling, scaling/filtering, and rendering constraints. Mark unknowns rather than inventing precision.
+- Relevant 2D production specifications: dimensions, pixel density, sprite-sheet layout, transparency, pivots, tiling, and scaling/filtering.
+- Relevant 3D production specifications: world units/scale, up/forward axes, origins/pivots, silhouette and geometry detail, triangle/draw-call budgets, topology/deformation needs, UVs, texture resolution, material/shader and lighting treatment, rig/skeleton and animation clips, level-of-detail needs, and renderer-compatible export formats. Choose practical budgets for target devices; do not require advanced features without a purpose.
+- Shared and hybrid constraints: camera/projection, composition, consistent apparent scale and detail, color/lighting integration, transparency/depth behavior, and applicable rendering/performance limits. Mark unknowns rather than inventing precision; record only specifications useful to this game's assets.
 - Approved reference links and reusable generation guidance, including constraints and references to carry into future prompts. Record provenance and licensing when known; do not invent it.
 - Implementation status: what is applied, provisional, intentionally different, or deferred.
 
@@ -56,6 +66,8 @@ Approval permits recording the direction; it does not alone request a game-wide 
 Inspect the current game and summarize the concrete scope. For a mid-development change, identify affected assets, menus, HUD, effects, fonts/icons, and renderer features. Clarify complete versus gradual adoption only if the request leaves material ambiguity. Preserve mechanics, controls, object IDs, authored levels, collisions, and human assets unless their modification is requested. Keep appearance and hitboxes independent where appropriate.
 
 Use approved references and constraints in generation briefs and interface implementation. Establish reusable palette, typography, spacing, and component values in the existing styling/rendering system where useful. Keep fonts and icons consistent with the direction and ship dependencies locally under shared guidelines, recording provenance. Prepare runtime assets separately from concept boards; verify transparency, frames, dimensions, and integration.
+
+For models, verify import in the actual renderer: scale/axes/pivots, geometry and normals, materials/textures, expected lighting, transparency/shadows where relevant, and requested rigs/animation clips. Keep textures, decoders, and other required resources local under shared dependency guidance. Check representative asset cost on target devices and preserve separate collision geometry where appropriate; render mesh detail does not define a suitable collider automatically. Retain editable source/export provenance when available without modifying the human source inbox. For hybrid scenes, verify sprite/model occlusion and depth order as well as UI clarity. Apply the shared 2D editor contract only where applicable, not as a presumed 3D scene format.
 
 Compare the rendered game with approved references across representative gameplay, menus, HUD, supported viewports, and applicable input states. Check readability, silhouettes, contrast, focus visibility, loading, and practical performance. State verification gaps. Update the guide's implementation status and asset notes to reflect actual results.
 

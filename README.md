@@ -57,6 +57,8 @@ Describe the mood, references, and existing assets you want to retain. The agent
 
 The approved direction lives in `wiki/art-direction.md`, with visual references under `wiki/art-direction/`. It provides practical rules for palette, shapes, textures, lighting, typography, icons, UI, and relevant production specifications. Future visual work consults it automatically. Concept boards are references; runtime assets still need preparation and verification.
 
+Art direction supports 2D, 3D, and hybrid games, including sprites, models, materials, animation, and interfaces. Production requirements follow the game: sprite dimensions and filtering for 2D assets, or scale, geometry budgets, textures, rigs/animations, and export compatibility for models, as applicable. The agent checks available creation tools and explains limitations. Concept images can guide modeling but are not usable 3D models; actual assets need verification in the game's renderer. Hybrid games coordinate the different asset types within one visual identity.
+
 The process also considers title/logo treatment, recurring motifs, complete screen composition, relevant secondary screens, and feedback for moments such as selection, damage, rewards, and transitions. Different areas or modes can vary while sharing a recognizable identity. Cohesion and intentional detail matter more than complexity, so simple visual styles are equally supported. When applying a direction, the agent identifies remaining provisional elements within the requested scope and records deferred work.
 
 Approval and implementation are separate. Say "apply the approved art direction to the game" when ready, or request approval and implementation together. Simple prototype graphics can remain until then. The agent checks the affected assets and interfaces, preserves gameplay and authored content, and tracks what has actually been updated.
@@ -157,6 +159,10 @@ Menus should feel like console-game menus: fit within the viewport and use tabs,
 
 By default, applicable game menus are designed for gamepad navigation first, with keyboard, mouse, and touch support too. Related options use tabs where useful; boolean settings prefer styled toggles and bounded numeric settings prefer styled sliders, with discrete selectors where appropriate. Moving focus to an offscreen option automatically scrolls its content section into view without selecting a scrollbar. Menu headings and navigation remain available where practical, with clear focus, input prompts, consistent confirm/back behavior, and separate mappings for tab switching and value adjustment. These are starting guidelines you can override for your game; see the [shared menu baseline](.agents/project-guidelines.md#console-style-menus-and-icons).
 
+## Clear Gameplay And HUD
+
+Gameplay, HUD, and menus should communicate with recognizable visuals, symbols, short labels, and concise prompts wherever sufficient. Agents should avoid redundant instructions and persistent explanatory paragraphs during play. Longer guidance and legends belong in an accessible How to Play section of the pause/settings menu, with brief contextual help for unfamiliar interactions when needed. Essential immediate feedback, accessible names, and game-specific narrative remain available. These are defaults you can override; see [player-facing communication](.agents/project-guidelines.md#concise-player-facing-communication).
+
 ## Iframe Compatibility
 
 Games should be iframe-friendly when practical, so they can later be embedded on a personal site, itch.io, or another host.
@@ -192,6 +198,8 @@ Include a suitable icon library by default, such as Google's Material Icons, shi
 Consider asset loading from the start. Preload what is needed for the initial screen or upcoming stage, use brief loading screens/transitions when useful, and release unused previous-stage assets while retaining shared resources. Small games may need only a simple initial load; avoid unnecessary loading screens and artificial delays.
 
 ## Settings Menu
+
+By default, games launch to a dedicated title screen with Start/Play and Options/Settings. Start proceeds to any required lobby/selection or into play. Options opens a separate settings view, with Back returning to the title; the title screen is not a combined settings form. In-game settings can reuse that view while returning to the active session. You can explicitly request a different launch flow.
 
 Playable games should include a settings menu by default, preferably opened with a small gear icon button with an accessible label/title.
 

@@ -26,13 +26,23 @@ Before making game changes, inspect the relevant wiki pages. After making durabl
 
 Template maintenance, including shared editor work, does not initialize a game. For template-only work, do not read or populate the wiki, create game session activity logs, or invoke initialization. Keep reusable documentation beside the editor or in shared workflows.
 
+## Asset Effort And Gameplay Confidence
+
+For each new feature, use judgment to match artwork/audio effort to the likelihood of asset rework, the cost of generation/integration, and the feedback needed to evaluate gameplay. Consider time, tokens, and service costs without making a mandatory prototype phase. Follow explicit user preferences and existing implementation authorization. Briefly explain consequential choices; routine decisions do not need repeated approval.
+
+If a mechanic may be scrapped or changed in ways that alter its visual/audio requirements, prefer a small playable experiment with simple visuals, existing assets, and minimal or no new audio before producing an elaborate asset set. Include representative animation, effects, or sounds when their timing, readability, or impact is needed to assess the mechanic fairly. A hybrid approach can use finished reusable assets alongside temporary feature-specific ones.
+
+Gameplay tuning alone is not a reason to defer finished assets. Assess whether the expected changes actually affect asset requirements: jump speed, height, or distance may need extensive adjustment while the player sprite and animations remain usable. When assets are likely to survive iteration, creating polished artwork/audio immediately can be efficient even while mechanics are unsettled. Reassess if tuning changes pose, timing, silhouette, or cue requirements rather than assuming assets can never be affected.
+
+Keep provisional assets identifiable and compatible with approved art/sound direction where practical; placeholders do not redefine either direction. Once a feature is validated, reassess deferred presentation work and complete it when within the requested scope, or record it as pending. Do not silently expand a prototype request into a full production pass or postpone presentation indefinitely merely because some gameplay tuning remains.
+
 ## Game Art Direction
 
 Follow [the art direction workflow](../.agent-workflows/art-direction.md) for `/art-direction` or requests to establish or revise a game's visual style. It covers visuals only, works before or during development, and develops one direction unless alternatives are requested. During initialization, offer it after learning the concept; allow deferral and explain how to start later.
 
 Codex provides the [repo-scoped art-direction skill](../.codex/skills/art-direction/SKILL.md), invoked as `$art-direction`, as a thin adapter to that shared workflow.
 
-For game visual work, consult `wiki/art-direction.md` and approved references when present. Carry that direction into new sprites, textures, environments, effects, menus, HUD, typography, and icons, including relevant constraints in generation briefs. Preserve readability, accessible states, and supported inputs. The game's style does not impose a style on the shared editor.
+For game visual work, consult `wiki/art-direction.md` and approved references when present. Carry that direction into new sprites, 3D models, materials, textures, environments, animations, effects, menus, HUD, typography, and icons, including relevant constraints in generation briefs. Select 2D, 3D, or hybrid production requirements based on the game; verify actual modeling/rigging/export capabilities before promising assets. Concept images do not constitute usable models. Preserve readability, accessible states, and supported inputs. The game's style does not impose a style on the shared editor.
 
 Distinguish draft exploration, user-approved direction, and implemented visuals. Approval alone does not request a game-wide overhaul; implement when requested, respecting authorization already given. Keep implementation status current. If direction is deferred, use provisional visuals without treating them as final or repeatedly interrupting prototyping. Do not silently replace an approved style for a new feature.
 
@@ -106,7 +116,19 @@ Include a fullscreen option in playable game builds unless the user asks otherwi
 
 Playable games should include an in-game settings menu by default. The settings entry point should be visible but unobtrusive, preferably a gear icon button with an accessible label/title. By default, include fullscreen and virtual gamepad controls in this menu when those features apply.
 
+## Concise Player-Facing Communication
+
+Apply this guidance across gameplay, HUD, menus, lobbies, and overlays from the initial implementation. Keep the gameplay surface clean: prefer recognizable symbols, visual states, numbers, short labels, and concise input prompts over full-sentence explanations where they communicate enough. Evaluate each case for the intended audience and familiarity; neither extra prose nor icon-only presentation is universally better. Honor explicit developer choices.
+
+Before adding explanatory text, ask what necessary information it contributes beyond existing visuals, labels, and prompts. Do not repeat an action prompt in a separate instruction or continuously explain familiar HUD elements. A minimap usually communicates its purpose through its presentation; a join prompt can already communicate both action and input. Avoid persistent instructional paragraphs that obscure or distract from play.
+
+Put longer explanations, control references, and legends in an easy-to-find How to Play section of the pause or settings menu, reachable through supported input methods. Explain unfamiliar interactions with brief contextual/onboarding help when necessary, keeping detailed guidance available for later reference. Retain essential immediate objectives, warnings, consequences, and narrative text where the game needs them; do not hide time-critical information in help merely to reduce text. Preserve accessible names and necessary instructions, and do not depend on ambiguous symbols or mouse-hover-only help. Keep examples as decision aids rather than mandatory removals for every game.
+
 ## Console-Style Menus And Icons
+
+By default, each fresh game launch reaches a dedicated title screen after any necessary loading or platform initialization. Present the game's title/identity and clear Start/Play and Options/Settings entries, usable with supported inputs. Do not launch directly into gameplay, a pause menu, or settings unless the developer explicitly requests a different flow. A user gesture to enable browser audio can be part of this screen without adding a mandatory extra splash screen.
+
+Keep title navigation separate from settings content: Options opens a distinct settings view/submenu, and Back returns to the title with sensible focus. Shared components and the same settings view may be reused from the in-game pause menu, but do not combine the title screen and a long settings form into one catch-all screen. Start leads to the appropriate next step, such as a local multiplayer lobby, save/character selection, or gameplay; it does not require skipping necessary setup. Opening settings before starting must not begin a live match or leave gameplay running underneath unintentionally. In-game settings return to their invoking context without discarding the current session. Preserve settings choices when starting play.
 
 Design game UI to feel like a console game. Keep menus within the available viewport; prefer tabs, pages, categories, and submenus over long scrolling lists. Preserve readability and access on small screens and with larger text rather than shrinking controls to force a fit. Where scrolling is necessary, keep it contained and navigable with the supported inputs.
 
